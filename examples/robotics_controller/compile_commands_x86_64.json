@@ -1,0 +1,62 @@
+[
+  {
+    "directory": ".",
+    "file": "src/clock.c",
+    "arguments": [
+      "qcc",
+      "-Vgcc_ntox86_64",
+      "-O2",
+      "-Iinclude",
+      "-DRATE=100",
+      "-Wc,-fstack-protector-strong",
+      "-c",
+      "src/clock.c"
+    ]
+  },
+  {
+    "directory": ".",
+    "file": "src/control.cpp",
+    "arguments": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-O2",
+      "-Iinclude",
+      "-DRATE=100",
+      "-Wc,-fstack-protector-strong",
+      "-Y_cxx",
+      "-std=gnu++17",
+      "-c",
+      "src/control.cpp"
+    ]
+  },
+  {
+    "directory": ".",
+    "file": "src/queue.cpp",
+    "arguments": [
+      "q++",
+      "-Vgcc_ntox86_64",
+      "-O2",
+      "-Iinclude",
+      "-DRATE=100",
+      "-Wc,-fstack-protector-strong",
+      "-Y_cxx",
+      "-std=gnu++17",
+      "-c",
+      "src/queue.cpp"
+    ]
+  },
+  {
+    "directory": ".",
+    "file": "src/telemetry.c",
+    "arguments": [
+      "qcc",
+      "-Vgcc_ntox86_64",
+      "-O2",
+      "-Iinclude",
+      "-DRATE=100",
+      "-Wc,-fstack-protector-strong",
+      "-c",
+      "src/telemetry.c"
+    ]
+  }
+]

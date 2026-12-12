@@ -1,0 +1,701 @@
+{
+  "build": {
+    "files": [
+      "src/clock.c",
+      "src/control.cpp",
+      "src/queue.cpp",
+      "src/telemetry.c"
+    ],
+    "units": {
+      "x86_64": {
+        "src/clock.c": {
+          "driver": "qcc",
+          "variant": "gcc_ntox86_64",
+          "language": "C",
+          "runtime": "",
+          "standard": "",
+          "macros": [
+            "-DRATE=100"
+          ],
+          "includes": [
+            "-Iinclude"
+          ],
+          "libraries": [],
+          "optimization": [
+            "-O2"
+          ],
+          "hardening": [
+            "-fstack-protector-strong"
+          ],
+          "flags": [],
+          "architecture": "x86_64",
+          "line": 2
+        },
+        "src/control.cpp": {
+          "driver": "q++",
+          "variant": "gcc_ntox86_64",
+          "language": "C++",
+          "runtime": "_cxx",
+          "standard": "gnu++17",
+          "macros": [
+            "-DRATE=100"
+          ],
+          "includes": [
+            "-Iinclude"
+          ],
+          "libraries": [],
+          "optimization": [
+            "-O2"
+          ],
+          "hardening": [
+            "-fstack-protector-strong"
+          ],
+          "flags": [],
+          "architecture": "x86_64",
+          "line": 16
+        },
+        "src/queue.cpp": {
+          "driver": "q++",
+          "variant": "gcc_ntox86_64",
+          "language": "C++",
+          "runtime": "_cxx",
+          "standard": "gnu++17",
+          "macros": [
+            "-DRATE=100"
+          ],
+          "includes": [
+            "-Iinclude"
+          ],
+          "libraries": [],
+          "optimization": [
+            "-O2"
+          ],
+          "hardening": [
+            "-fstack-protector-strong"
+          ],
+          "flags": [],
+          "architecture": "x86_64",
+          "line": 32
+        },
+        "src/telemetry.c": {
+          "driver": "qcc",
+          "variant": "gcc_ntox86_64",
+          "language": "C",
+          "runtime": "",
+          "standard": "",
+          "macros": [
+            "-DRATE=100"
+          ],
+          "includes": [
+            "-Iinclude"
+          ],
+          "libraries": [],
+          "optimization": [
+            "-O2"
+          ],
+          "hardening": [
+            "-fstack-protector-strong"
+          ],
+          "flags": [],
+          "architecture": "x86_64",
+          "line": 48
+        }
+      },
+      "aarch64le": {
+        "src/clock.c": {
+          "driver": "qcc",
+          "variant": "gcc_ntoaarch64le",
+          "language": "C",
+          "runtime": "",
+          "standard": "",
+          "macros": [
+            "-DRATE=100"
+          ],
+          "includes": [
+            "-Iinclude"
+          ],
+          "libraries": [],
+          "optimization": [
+            "-O2"
+          ],
+          "hardening": [
+            "-fstack-protector-strong"
+          ],
+          "flags": [],
+          "architecture": "aarch64le",
+          "line": 2
+        },
+        "src/control.cpp": {
+          "driver": "q++",
+          "variant": "gcc_ntoaarch64le",
+          "language": "C++",
+          "runtime": "_gpp",
+          "standard": "c++20",
+          "macros": [
+            "-DRATE=50"
+          ],
+          "includes": [
+            "-Iinclude"
+          ],
+          "libraries": [],
+          "optimization": [
+            "-O2"
+          ],
+          "hardening": [],
+          "flags": [],
+          "architecture": "aarch64le",
+          "line": 16
+        },
+        "src/queue.cpp": {
+          "driver": "q++",
+          "variant": "gcc_ntoaarch64le",
+          "language": "C++",
+          "runtime": "_cxx",
+          "standard": "gnu++17",
+          "macros": [
+            "-DRATE=100"
+          ],
+          "includes": [
+            "-Iinclude"
+          ],
+          "libraries": [],
+          "optimization": [
+            "-O2"
+          ],
+          "hardening": [
+            "-fstack-protector-strong"
+          ],
+          "flags": [],
+          "architecture": "aarch64le",
+          "line": 31
+        }
+      }
+    },
+    "groups": {
+      "x86_64": {
+        "gcc_ntox86_64": [
+          "src/clock.c",
+          "src/control.cpp",
+          "src/queue.cpp",
+          "src/telemetry.c"
+        ]
+      },
+      "aarch64le": {
+        "gcc_ntoaarch64le": [
+          "src/clock.c",
+          "src/control.cpp",
+          "src/queue.cpp"
+        ]
+      }
+    }
+  },
+  "images": [
+    {
+      "path": "examples/robotics_controller/ifs_qnx71.build",
+      "entries": [
+        {
+          "kind": "bootstrap-file",
+          "name": ".bootstrap",
+          "host": "{",
+          "attrs": {
+            "virtual": "x86_64,bios"
+          },
+          "line": 2
+        },
+        {
+          "kind": "bootstrap",
+          "name": "startup-bios",
+          "words": [
+            "startup-bios"
+          ],
+          "attrs": {},
+          "line": 3
+        },
+        {
+          "kind": "bootstrap",
+          "name": "procnto-smp-instr",
+          "words": [
+            "procnto-smp-instr"
+          ],
+          "attrs": {},
+          "line": 4
+        },
+        {
+          "kind": "startup-file",
+          "name": ".script",
+          "host": "{",
+          "attrs": {
+            "script": true,
+            "perms": "0555"
+          },
+          "line": 6
+        },
+        {
+          "kind": "startup",
+          "name": "slogger2",
+          "words": [
+            "slogger2",
+            "&"
+          ],
+          "attrs": {},
+          "line": 7
+        },
+        {
+          "kind": "startup",
+          "name": "on",
+          "words": [
+            "on",
+            "-u",
+            "41:41",
+            "controller",
+            "&"
+          ],
+          "attrs": {},
+          "line": 8
+        },
+        {
+          "kind": "file",
+          "name": "controller",
+          "host": "controller",
+          "attrs": {
+            "uid": "0",
+            "gid": "0",
+            "perms": "0555"
+          },
+          "line": 10
+        },
+        {
+          "kind": "library",
+          "name": "libc.so.6",
+          "host": "libc.so.6",
+          "attrs": {},
+          "line": 11
+        },
+        {
+          "kind": "library",
+          "name": "libtelemetry.so",
+          "host": "libtelemetry.so",
+          "attrs": {},
+          "line": 12
+        }
+      ],
+      "lines": [
+        "# Illustrative fragment only",
+        "[virtual=x86_64,bios] .bootstrap = {",
+        "    startup-bios",
+        "    PATH=/proc/boot procnto-smp-instr",
+        "}",
+        "[+script perms=0555] .script = {",
+        "    slogger2 &",
+        "    on -u 41:41 controller &",
+        "}",
+        "[uid=0 gid=0 perms=0555] controller",
+        "libc.so.6",
+        "libtelemetry.so"
+      ]
+    },
+    {
+      "path": "examples/robotics_controller/ifs_qnx80.build",
+      "entries": [
+        {
+          "kind": "bootstrap-file",
+          "name": ".bootstrap",
+          "host": "{",
+          "attrs": {
+            "virtual": "x86_64,bios"
+          },
+          "line": 2
+        },
+        {
+          "kind": "bootstrap",
+          "name": "startup-bios",
+          "words": [
+            "startup-bios"
+          ],
+          "attrs": {},
+          "line": 3
+        },
+        {
+          "kind": "bootstrap",
+          "name": "procnto-smp-instr",
+          "words": [
+            "procnto-smp-instr"
+          ],
+          "attrs": {},
+          "line": 4
+        },
+        {
+          "kind": "startup-file",
+          "name": ".script",
+          "host": "{",
+          "attrs": {
+            "script": true,
+            "perms": "0555"
+          },
+          "line": 6
+        },
+        {
+          "kind": "startup",
+          "name": "on",
+          "words": [
+            "on",
+            "-u",
+            "0:0",
+            "controller",
+            "&"
+          ],
+          "attrs": {},
+          "line": 7
+        },
+        {
+          "kind": "file",
+          "name": "controller",
+          "host": "controller",
+          "attrs": {
+            "uid": "0",
+            "gid": "0",
+            "perms": "0777"
+          },
+          "line": 9
+        },
+        {
+          "kind": "library",
+          "name": "libc.so.6",
+          "host": "libc.so.6",
+          "attrs": {},
+          "line": 10
+        },
+        {
+          "kind": "library",
+          "name": "libc.so.6",
+          "host": "libc.so.6",
+          "attrs": {},
+          "line": 11
+        },
+        {
+          "kind": "file",
+          "name": "collector",
+          "host": "collector",
+          "attrs": {},
+          "line": 12
+        }
+      ],
+      "lines": [
+        "# Illustrative fragment only",
+        "[virtual=x86_64,bios] .bootstrap = {",
+        "    startup-bios",
+        "    PATH=/proc/boot procnto-smp-instr",
+        "}",
+        "[+script perms=0555] .script = {",
+        "    on -u 0:0 controller &",
+        "}",
+        "[uid=0 gid=0 perms=0777] controller",
+        "libc.so.6",
+        "libc.so.6",
+        "collector"
+      ]
+    }
+  ],
+  "diff": [
+    [
+      "equal",
+      1,
+      "# Illustrative fragment only",
+      1,
+      "# Illustrative fragment only"
+    ],
+    [
+      "equal",
+      2,
+      "[virtual=x86_64,bios] .bootstrap = {",
+      2,
+      "[virtual=x86_64,bios] .bootstrap = {"
+    ],
+    [
+      "equal",
+      3,
+      "    startup-bios",
+      3,
+      "    startup-bios"
+    ],
+    [
+      "equal",
+      4,
+      "    PATH=/proc/boot procnto-smp-instr",
+      4,
+      "    PATH=/proc/boot procnto-smp-instr"
+    ],
+    [
+      "equal",
+      5,
+      "}",
+      5,
+      "}"
+    ],
+    [
+      "equal",
+      6,
+      "[+script perms=0555] .script = {",
+      6,
+      "[+script perms=0555] .script = {"
+    ],
+    [
+      "replace",
+      7,
+      "    slogger2 &",
+      7,
+      "    on -u 0:0 controller &"
+    ],
+    [
+      "replace",
+      8,
+      "    on -u 41:41 controller &",
+      null,
+      ""
+    ],
+    [
+      "equal",
+      9,
+      "}",
+      8,
+      "}"
+    ],
+    [
+      "replace",
+      10,
+      "[uid=0 gid=0 perms=0555] controller",
+      9,
+      "[uid=0 gid=0 perms=0777] controller"
+    ],
+    [
+      "equal",
+      11,
+      "libc.so.6",
+      10,
+      "libc.so.6"
+    ],
+    [
+      "replace",
+      12,
+      "libtelemetry.so",
+      11,
+      "libc.so.6"
+    ],
+    [
+      "replace",
+      null,
+      "",
+      12,
+      "collector"
+    ]
+  ],
+  "findings": [
+    {
+      "rule": "build.abi",
+      "severity": "warning",
+      "target": "aarch64le",
+      "file": "examples/robotics_controller/compile_commands_aarch64le.json",
+      "line": 31,
+      "message": "src/queue.cpp: mixed C++ profiles ('_gpp', 'c++20') vs ('_cxx', 'gnu++17')",
+      "fix": "Check C++ language, -Y_cxx and -std=gnu++17 across linked objects."
+    },
+    {
+      "rule": "build.variant",
+      "severity": "note",
+      "target": "aarch64le",
+      "file": "examples/robotics_controller/compile_commands_aarch64le.json",
+      "line": 2,
+      "message": "src/clock.c: variant (x86_64 \u2192 aarch64le) gcc_ntox86_64 \u2192 gcc_ntoaarch64le",
+      "fix": "Compare qcc -V with the intended toolchain target."
+    },
+    {
+      "rule": "build.variant",
+      "severity": "note",
+      "target": "aarch64le",
+      "file": "examples/robotics_controller/compile_commands_aarch64le.json",
+      "line": 16,
+      "message": "src/control.cpp: variant (x86_64 \u2192 aarch64le) gcc_ntox86_64 \u2192 gcc_ntoaarch64le",
+      "fix": "Compare qcc -V with the intended toolchain target."
+    },
+    {
+      "rule": "build.abi",
+      "severity": "warning",
+      "target": "aarch64le",
+      "file": "examples/robotics_controller/compile_commands_aarch64le.json",
+      "line": 16,
+      "message": "src/control.cpp: runtime (x86_64 \u2192 aarch64le) _cxx \u2192 _gpp",
+      "fix": "Check C++ language, -Y_cxx and -std=gnu++17 across linked objects."
+    },
+    {
+      "rule": "build.abi",
+      "severity": "warning",
+      "target": "aarch64le",
+      "file": "examples/robotics_controller/compile_commands_aarch64le.json",
+      "line": 16,
+      "message": "src/control.cpp: standard (x86_64 \u2192 aarch64le) gnu++17 \u2192 c++20",
+      "fix": "Check C++ language, -Y_cxx and -std=gnu++17 across linked objects."
+    },
+    {
+      "rule": "build.macros",
+      "severity": "warning",
+      "target": "aarch64le",
+      "file": "examples/robotics_controller/compile_commands_aarch64le.json",
+      "line": 16,
+      "message": "src/control.cpp: macros (x86_64 \u2192 aarch64le) ['-DRATE=100'] \u2192 ['-DRATE=50']",
+      "fix": "Align target_compile_definitions and undefines."
+    },
+    {
+      "rule": "build.hardening",
+      "severity": "warning",
+      "target": "aarch64le",
+      "file": "examples/robotics_controller/compile_commands_aarch64le.json",
+      "line": 16,
+      "message": "src/control.cpp: hardening (x86_64 \u2192 aarch64le) ['-fstack-protector-strong'] \u2192 implicit",
+      "fix": "Compare explicit build policy and verify the final link separately."
+    },
+    {
+      "rule": "build.variant",
+      "severity": "note",
+      "target": "aarch64le",
+      "file": "examples/robotics_controller/compile_commands_aarch64le.json",
+      "line": 31,
+      "message": "src/queue.cpp: variant (x86_64 \u2192 aarch64le) gcc_ntox86_64 \u2192 gcc_ntoaarch64le",
+      "fix": "Compare qcc -V with the intended toolchain target."
+    },
+    {
+      "rule": "build.missing",
+      "severity": "error",
+      "target": "aarch64le",
+      "file": "examples/robotics_controller/compile_commands_x86_64.json",
+      "line": 48,
+      "message": "src/telemetry.c: absent in aarch64le; present in x86_64",
+      "fix": "Check target_sources and regenerate compile_commands.json."
+    },
+    {
+      "rule": "ifs.identity",
+      "severity": "warning",
+      "target": "ifs_qnx80",
+      "file": "examples/robotics_controller/ifs_qnx80.build",
+      "line": 7,
+      "message": "Explicit root launch: on -u 0:0 controller &",
+      "fix": "Review required abilities and test a dedicated service identity with on -u."
+    },
+    {
+      "rule": "ifs.mode",
+      "severity": "error",
+      "target": "ifs_qnx80",
+      "file": "examples/robotics_controller/ifs_qnx80.build",
+      "line": 9,
+      "message": "controller: perms=0777 permits other writes",
+      "fix": "Set explicit project-approved file permissions."
+    },
+    {
+      "rule": "ifs.duplicate",
+      "severity": "warning",
+      "target": "ifs_qnx80",
+      "file": "examples/robotics_controller/ifs_qnx80.build",
+      "line": 11,
+      "message": "Repeated library destination: libc.so.6",
+      "fix": "Reconcile library mappings before mkifs."
+    },
+    {
+      "rule": "ifs.pin",
+      "severity": "warning",
+      "target": "ifs_qnx80",
+      "file": "examples/robotics_controller/ifs_qnx80.build",
+      "line": 12,
+      "message": "collector: no fixed numeric mode",
+      "fix": "Check host inheritance and pin perms per image policy."
+    },
+    {
+      "rule": "ifs.logging",
+      "severity": "warning",
+      "target": "ifs_qnx80",
+      "file": "examples/robotics_controller/ifs_qnx80.build",
+      "line": 1,
+      "message": "No slogger2 startup seen",
+      "fix": "Verify logging plan and external launch scripts."
+    },
+    {
+      "rule": "ifs.library",
+      "severity": "note",
+      "target": "ifs_qnx71",
+      "file": "examples/robotics_controller/ifs_qnx71.build",
+      "line": 12,
+      "message": "libtelemetry.so listed only here",
+      "fix": "Check loader dependencies on each target."
+    },
+    {
+      "rule": "migration.system",
+      "severity": "note",
+      "target": "source",
+      "file": "examples/robotics_controller/CMakeLists.txt",
+      "line": 1,
+      "message": "Not seen locally: system configuration (may be external)",
+      "fix": "Set in the toolchain before project(): set(CMAKE_SYSTEM_NAME QNX)"
+    },
+    {
+      "rule": "migration.target",
+      "severity": "note",
+      "target": "source",
+      "file": "examples/robotics_controller/CMakeLists.txt",
+      "line": 1,
+      "message": "Not seen locally: target configuration (may be external)",
+      "fix": "Guard the toolchain with if(NOT DEFINED ENV{QNX_TARGET}) and message(FATAL_ERROR ...) before setting the sysroot."
+    },
+    {
+      "rule": "migration.sdk",
+      "severity": "warning",
+      "target": "source",
+      "file": "examples/robotics_controller/CMakeLists.txt",
+      "line": 2,
+      "message": "Review /usr/qnx710",
+      "fix": "Use the configured QNX_TARGET and QNX_HOST, not a fixed SDK path."
+    },
+    {
+      "rule": "migration.legacy",
+      "severity": "warning",
+      "target": "source",
+      "file": "examples/robotics_controller/CMakeLists.txt",
+      "line": 3,
+      "message": "Review armv7le",
+      "fix": "Select a supported target, e.g. -Vgcc_ntoaarch64le."
+    },
+    {
+      "rule": "migration.receive",
+      "severity": "error",
+      "target": "source",
+      "file": "examples/robotics_controller/src/control.cpp",
+      "line": 3,
+      "message": "Review int rcvid = MsgReceive(",
+      "fix": "Use rcvid_t for MsgReceive results and saved IDs; review serialization."
+    },
+    {
+      "rule": "migration.width",
+      "severity": "warning",
+      "target": "source",
+      "file": "examples/robotics_controller/src/queue.cpp",
+      "line": 1,
+      "message": "Review sizeof(long)",
+      "fix": "Use uint32_t or uint64_t for fixed-width fields; review byte order."
+    },
+    {
+      "rule": "migration.conversion",
+      "severity": "warning",
+      "target": "source",
+      "file": "examples/robotics_controller/src/telemetry.c",
+      "line": 4,
+      "message": "Review itoa(",
+      "fix": "Removed from stdlib.h. For decimal int: snprintf(buf, sizeof buf, \"%d\", value); check the return value."
+    },
+    {
+      "rule": "migration.logging",
+      "severity": "note",
+      "target": "source",
+      "file": "examples/robotics_controller/src/telemetry.c",
+      "line": 5,
+      "message": "Review syslog(",
+      "fix": "Review the logging plan with slogger2; syslog is not flagged as removed."
+    }
+  ]
+}

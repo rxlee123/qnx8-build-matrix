@@ -1,0 +1,12 @@
+# Illustrative fragment only
+[virtual=x86_64,bios] .bootstrap = {
+    startup-bios
+    PATH=/proc/boot procnto-smp-instr
+}
+[+script perms=0555] .script = {
+    on -u 0:0 controller &
+}
+[uid=0 gid=0 perms=0777] controller
+libc.so.6
+libc.so.6
+collector

@@ -1,0 +1,47 @@
+[
+  {
+    "directory": ".",
+    "file": "src/clock.c",
+    "arguments": [
+      "qcc",
+      "-Vgcc_ntoaarch64le",
+      "-O2",
+      "-Iinclude",
+      "-DRATE=100",
+      "-Wc,-fstack-protector-strong",
+      "-c",
+      "src/clock.c"
+    ]
+  },
+  {
+    "directory": ".",
+    "file": "src/control.cpp",
+    "arguments": [
+      "q++",
+      "-Vgcc_ntoaarch64le",
+      "-O2",
+      "-Iinclude",
+      "-DRATE=50",
+      "-Y_gpp",
+      "-std=c++20",
+      "-c",
+      "src/control.cpp"
+    ]
+  },
+  {
+    "directory": ".",
+    "file": "src/queue.cpp",
+    "arguments": [
+      "q++",
+      "-Vgcc_ntoaarch64le",
+      "-O2",
+      "-Iinclude",
+      "-DRATE=100",
+      "-Wc,-fstack-protector-strong",
+      "-Y_cxx",
+      "-std=gnu++17",
+      "-c",
+      "src/queue.cpp"
+    ]
+  }
+]

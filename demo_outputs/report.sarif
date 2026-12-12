@@ -1,0 +1,568 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "qnx8-matrix",
+          "rules": [
+            {
+              "id": "build.abi",
+              "help": {
+                "text": "Check C++ language, -Y_cxx and -std=gnu++17 across linked objects."
+              }
+            },
+            {
+              "id": "build.variant",
+              "help": {
+                "text": "Compare qcc -V with the intended toolchain target."
+              }
+            },
+            {
+              "id": "build.macros",
+              "help": {
+                "text": "Align target_compile_definitions and undefines."
+              }
+            },
+            {
+              "id": "build.hardening",
+              "help": {
+                "text": "Compare explicit build policy and verify the final link separately."
+              }
+            },
+            {
+              "id": "build.missing",
+              "help": {
+                "text": "Check target_sources and regenerate compile_commands.json."
+              }
+            },
+            {
+              "id": "ifs.identity",
+              "help": {
+                "text": "Review required abilities and test a dedicated service identity with on -u."
+              }
+            },
+            {
+              "id": "ifs.mode",
+              "help": {
+                "text": "Set explicit project-approved file permissions."
+              }
+            },
+            {
+              "id": "ifs.duplicate",
+              "help": {
+                "text": "Reconcile library mappings before mkifs."
+              }
+            },
+            {
+              "id": "ifs.pin",
+              "help": {
+                "text": "Check host inheritance and pin perms per image policy."
+              }
+            },
+            {
+              "id": "ifs.logging",
+              "help": {
+                "text": "Verify logging plan and external launch scripts."
+              }
+            },
+            {
+              "id": "ifs.library",
+              "help": {
+                "text": "Check loader dependencies on each target."
+              }
+            },
+            {
+              "id": "migration.system",
+              "help": {
+                "text": "Set in the toolchain before project(): set(CMAKE_SYSTEM_NAME QNX)"
+              }
+            },
+            {
+              "id": "migration.target",
+              "help": {
+                "text": "Guard the toolchain with if(NOT DEFINED ENV{QNX_TARGET}) and message(FATAL_ERROR ...) before setting the sysroot."
+              }
+            },
+            {
+              "id": "migration.sdk",
+              "help": {
+                "text": "Use the configured QNX_TARGET and QNX_HOST, not a fixed SDK path."
+              }
+            },
+            {
+              "id": "migration.legacy",
+              "help": {
+                "text": "Select a supported target, e.g. -Vgcc_ntoaarch64le."
+              }
+            },
+            {
+              "id": "migration.receive",
+              "help": {
+                "text": "Use rcvid_t for MsgReceive results and saved IDs; review serialization."
+              }
+            },
+            {
+              "id": "migration.width",
+              "help": {
+                "text": "Use uint32_t or uint64_t for fixed-width fields; review byte order."
+              }
+            },
+            {
+              "id": "migration.conversion",
+              "help": {
+                "text": "Removed from stdlib.h. For decimal int: snprintf(buf, sizeof buf, \"%d\", value); check the return value."
+              }
+            },
+            {
+              "id": "migration.logging",
+              "help": {
+                "text": "Review the logging plan with slogger2; syslog is not flagged as removed."
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "build.abi",
+          "level": "warning",
+          "message": {
+            "text": "[aarch64le] src/queue.cpp: mixed C++ profiles ('_gpp', 'c++20') vs ('_cxx', 'gnu++17') \u2014 Check C++ language, -Y_cxx and -std=gnu++17 across linked objects."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/compile_commands_aarch64le.json"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "build.variant",
+          "level": "note",
+          "message": {
+            "text": "[aarch64le] src/clock.c: variant (x86_64 \u2192 aarch64le) gcc_ntox86_64 \u2192 gcc_ntoaarch64le \u2014 Compare qcc -V with the intended toolchain target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/compile_commands_aarch64le.json"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "build.variant",
+          "level": "note",
+          "message": {
+            "text": "[aarch64le] src/control.cpp: variant (x86_64 \u2192 aarch64le) gcc_ntox86_64 \u2192 gcc_ntoaarch64le \u2014 Compare qcc -V with the intended toolchain target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/compile_commands_aarch64le.json"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "build.abi",
+          "level": "warning",
+          "message": {
+            "text": "[aarch64le] src/control.cpp: runtime (x86_64 \u2192 aarch64le) _cxx \u2192 _gpp \u2014 Check C++ language, -Y_cxx and -std=gnu++17 across linked objects."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/compile_commands_aarch64le.json"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "build.abi",
+          "level": "warning",
+          "message": {
+            "text": "[aarch64le] src/control.cpp: standard (x86_64 \u2192 aarch64le) gnu++17 \u2192 c++20 \u2014 Check C++ language, -Y_cxx and -std=gnu++17 across linked objects."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/compile_commands_aarch64le.json"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "build.macros",
+          "level": "warning",
+          "message": {
+            "text": "[aarch64le] src/control.cpp: macros (x86_64 \u2192 aarch64le) ['-DRATE=100'] \u2192 ['-DRATE=50'] \u2014 Align target_compile_definitions and undefines."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/compile_commands_aarch64le.json"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "build.hardening",
+          "level": "warning",
+          "message": {
+            "text": "[aarch64le] src/control.cpp: hardening (x86_64 \u2192 aarch64le) ['-fstack-protector-strong'] \u2192 implicit \u2014 Compare explicit build policy and verify the final link separately."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/compile_commands_aarch64le.json"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "build.variant",
+          "level": "note",
+          "message": {
+            "text": "[aarch64le] src/queue.cpp: variant (x86_64 \u2192 aarch64le) gcc_ntox86_64 \u2192 gcc_ntoaarch64le \u2014 Compare qcc -V with the intended toolchain target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/compile_commands_aarch64le.json"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "build.missing",
+          "level": "error",
+          "message": {
+            "text": "[aarch64le] src/telemetry.c: absent in aarch64le; present in x86_64 \u2014 Check target_sources and regenerate compile_commands.json."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/compile_commands_x86_64.json"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ifs.identity",
+          "level": "warning",
+          "message": {
+            "text": "[ifs_qnx80] Explicit root launch: on -u 0:0 controller & \u2014 Review required abilities and test a dedicated service identity with on -u."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/ifs_qnx80.build"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ifs.mode",
+          "level": "error",
+          "message": {
+            "text": "[ifs_qnx80] controller: perms=0777 permits other writes \u2014 Set explicit project-approved file permissions."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/ifs_qnx80.build"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ifs.duplicate",
+          "level": "warning",
+          "message": {
+            "text": "[ifs_qnx80] Repeated library destination: libc.so.6 \u2014 Reconcile library mappings before mkifs."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/ifs_qnx80.build"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ifs.pin",
+          "level": "warning",
+          "message": {
+            "text": "[ifs_qnx80] collector: no fixed numeric mode \u2014 Check host inheritance and pin perms per image policy."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/ifs_qnx80.build"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ifs.logging",
+          "level": "warning",
+          "message": {
+            "text": "[ifs_qnx80] No slogger2 startup seen \u2014 Verify logging plan and external launch scripts."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/ifs_qnx80.build"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ifs.library",
+          "level": "note",
+          "message": {
+            "text": "[ifs_qnx71] libtelemetry.so listed only here \u2014 Check loader dependencies on each target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/ifs_qnx71.build"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "migration.system",
+          "level": "note",
+          "message": {
+            "text": "[source] Not seen locally: system configuration (may be external) \u2014 Set in the toolchain before project(): set(CMAKE_SYSTEM_NAME QNX)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "migration.target",
+          "level": "note",
+          "message": {
+            "text": "[source] Not seen locally: target configuration (may be external) \u2014 Guard the toolchain with if(NOT DEFINED ENV{QNX_TARGET}) and message(FATAL_ERROR ...) before setting the sysroot."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "migration.sdk",
+          "level": "warning",
+          "message": {
+            "text": "[source] Review /usr/qnx710 \u2014 Use the configured QNX_TARGET and QNX_HOST, not a fixed SDK path."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "migration.legacy",
+          "level": "warning",
+          "message": {
+            "text": "[source] Review armv7le \u2014 Select a supported target, e.g. -Vgcc_ntoaarch64le."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "migration.receive",
+          "level": "error",
+          "message": {
+            "text": "[source] Review int rcvid = MsgReceive( \u2014 Use rcvid_t for MsgReceive results and saved IDs; review serialization."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/src/control.cpp"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "migration.width",
+          "level": "warning",
+          "message": {
+            "text": "[source] Review sizeof(long) \u2014 Use uint32_t or uint64_t for fixed-width fields; review byte order."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/src/queue.cpp"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "migration.conversion",
+          "level": "warning",
+          "message": {
+            "text": "[source] Review itoa( \u2014 Removed from stdlib.h. For decimal int: snprintf(buf, sizeof buf, \"%d\", value); check the return value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/src/telemetry.c"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "migration.logging",
+          "level": "note",
+          "message": {
+            "text": "[source] Review syslog( \u2014 Review the logging plan with slogger2; syslog is not flagged as removed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/robotics_controller/src/telemetry.c"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "directory": ".",
+    "file": "src/clock.c",
+    "arguments": [
+      "qcc",
+      "-Vgcc_ntox86_64",
+      "-O2",
+      "-Iinclude",
+      "-DRATE=100",
+      "-Wc,-fstack-protector-strong",
+      "-c",
+      "src/clock.c"
+    ]
+  }
+]

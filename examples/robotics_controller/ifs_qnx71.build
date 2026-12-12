@@ -1,0 +1,12 @@
+# Illustrative fragment only
+[virtual=x86_64,bios] .bootstrap = {
+    startup-bios
+    PATH=/proc/boot procnto-smp-instr
+}
+[+script perms=0555] .script = {
+    slogger2 &
+    on -u 41:41 controller &
+}
+[uid=0 gid=0 perms=0555] controller
+libc.so.6
+libtelemetry.so
